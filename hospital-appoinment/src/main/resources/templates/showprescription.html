@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/show-prescription.css}">
+</head>
+<body>
+<div>
+<h1>Concern</h1>
+
+<div class="details"><span class="value" th:text="${appointment.concern}">specialization</span></div>
+<h1>Prescription</h1>
+<div class="details"><span class="value" th:text="${appointment.prescription}">specialization</span></div>
+</div>
+
+</body>
+</html>

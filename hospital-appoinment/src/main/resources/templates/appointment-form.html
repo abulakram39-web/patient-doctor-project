@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/my.css}">
+</head>
+<body>
+
+<form th:action="@{/appointment/save}" method="POST">
+    <h2>Book Appointment with Dr.<span th:text="${doctor.name}"></span></h2>
+  <input type="hidden" name="doctorId" th:value="${doctor.id}">
+  <label>Date:</label>
+  <input type="date" name="date" required/>
+
+    <label>reason:</label>
+    <input type="text" name="reason" required/>
+    <button type="submit">send request</button>
+</form>
+
+</body>
+</html>

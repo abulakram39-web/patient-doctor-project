@@ -1,0 +1,73 @@
+/* General page styling */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #f7f9fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container box */
+.container {
+    background-color: #ffffff;
+    width: 1000px;
+    padding: 30px 40px;
+    border-radius: 14px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Heading styles */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Concern and Prescription sections */
+.details {
+    background: #f1f3f6;
+    width:300px;
+    height:300px;888
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 15px;
+    text-align: left;
+}
+
+/* Labels (like Concern:, Prescription:) */
+.details span.label {
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Prescription content text */
+.details span.value {
+    color: #444;
+    padding:50px;
+}
+
+/* Add subtle hover animation */
+.container:hover {
+    transform: translateY(-3px);
+    transition: 0.3s ease;
+}
+
+/* Responsive layout for small devices */
+@media (max-width: 500px) {
+    .container {
+        width: 90%;
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .details {
+        font-size: 14px;
+    }
+}

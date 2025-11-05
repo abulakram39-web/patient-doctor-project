@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/my.css}">
+</head>
+<body>
+<form th:action="@{/patient/save}" method="POST" th:object="${patient}">
+    <h1>YOUR DETAIL</h1>
+    <label>name:</label>
+    <input type="text" th:field="*{name}" required>
+
+    <label>age</label>
+    <input type="text" th:field="*{age}" required>
+    <label>gender</label>
+    <input type="text" th:field="*{gender}" required>
+    <label>age</label>
+    <input type="text" th:field="*{Contact}" required>
+    <label>Email</label>
+    <input type="text" th:field="*{email}" required>
+    <label>blood group</label>
+    <input type="text" th:field="*{bloodgroup}" required>
+
+    <button type="submit">register</button>
+
+</form>
+
+
+</body>
+</html>

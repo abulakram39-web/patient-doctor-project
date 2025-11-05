@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/prescription.css}">
+</head>
+<body>
+<div class="container">
+<h1>Concern</h1>
+    <div class="concern-details">
+<p><span th:text="${appointment.concern}">name</span></p>
+        </div>
+
+
+
+  <form th:action="@{/prescription/save}" method="POST">
+
+      <input type="hidden" name="appointmentId" th:value="${appointment.id}">
+
+
+    <h1>Prescription</h1>
+    <textarea name="prescription" placeholder="prescription..." rows="5" cols="40"></textarea>
+    <button type="submit">submit</button>
+
+  </form>
+</div>
+
+</body>
+</html>

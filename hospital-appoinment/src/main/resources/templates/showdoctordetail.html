@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <link rel="stylesheet" th:href="@{/doctordashboard.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<header class="main-header">
+  <div class="logo-section">
+    <img th:src="@{/my.jpg}" alt="Logo">
+  </div>
+  <h1 class="site-title">Drhelp</h1>
+  <div class="logout-section">
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+    <button type="submit" class="logout">
+      <i class="fas fa-sign-out-alt"></i> logout
+    </button>
+    </form>
+
+  </div>
+</header>
+
+
+
+<div class="doctor-info">
+  <h1>Doctor detail</h1>
+  <p><strong>name  :  </strong><span th:text="${doctor.name}">name</span></p>
+  <p><strong>specialization  :  </strong><span th:text="${doctor.specialization}">specialization</span></p>
+  <p><strong>Qualification  :  </strong><span th:text="${doctor.qualification}">specialization</span></p>
+  <p><strong>Experience  :  </strong><span th:text="${doctor.experience}">specialization</span></p>
+  <p><strong>Contact  :  </strong><span th:text="${doctor.contact}">specialization</span></p>
+  <p><strong>Email  :  </strong><span th:text="${doctor.email}">specialization</span></p>
+  <p><strong>Clinic Name  :  </strong><span th:text="${doctor.clinicname}">specialization</span></p>
+  <p><strong>Clinic Address  :  </strong><span th:text="${doctor.clinicaddress}">specialization</span></p>
+  <p><strong>Gender  :  </strong><span th:text="${doctor.gender}">specialization</span></p>
+  <form th:action="@{/appointment/form}" method="GET">
+
+    <input type="hidden" name="doctorId" th:value="${doctor.id}">
+    <button class="request-btn" type="submit">Send Request</button>
+
+  </form>
+
+
+</body>
+</html>

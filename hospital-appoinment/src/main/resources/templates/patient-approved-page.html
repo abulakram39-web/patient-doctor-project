@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/patientapproved.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="logo-section">
+        <img th:src="@{/my.jpg}" alt="Logo">
+    </div>
+    <h1 class="site-title">Drhelp</h1>
+    <div class="logout-section">
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="logout">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+        </form>
+
+    </div>
+</header>
+
+<div class="appointment-detail" th:each="appt:${appointment}" >
+
+    <p><strong>ID:</strong><span th:text="${appt.id}">name</span></p>
+  <p><strong>doctor name:</strong><span th:text="${appt.doctor.name}">name</span></p>
+  <p><strong>date:</strong><span th:text="${appt.date}">date</span></p>
+  <p><strong>status:</strong><span th:text="${appt.status}">status</span></p>
+    <p><strong>reason:</strong><span th:text="${appt.reason}">reason</span></p>
+    <div th:if="${appt.status=='approve'}">
+        <form th:action="@{/concern/page}" method="GET">
+
+            <input type="hidden" name="appointmentId" th:value="${appt.id}">
+            <button class="concern-btn" type="submit">concern</button>
+        </form>
+        <form th:action="@{/show-prescription/page}" method="GET">
+
+            <input type="hidden" name="appointmentId" th:value="${appt.id}">
+            <button class="concern-btn" type="submit">prescription</button>
+        </form>
+    </div>
+
+
+
+</div>
+
+
+</body>
+</html>

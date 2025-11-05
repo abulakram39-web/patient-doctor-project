@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/patientdashboard.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="logo-section">
+        <img th:src="@{/my.jpg}" alt="Logo">
+    </div>
+    <h1 class="site-title">Drhelp</h1>
+    <div class="logout-section">
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="logout">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+        </form>
+
+    </div>
+</header>
+<div class="patient-info">
+    <h1>Patient detail</h1>
+    <p><strong>name  :  </strong><span th:text="${patient.name}">name</span></p>
+    <p><strong>age  :  </strong><span th:text="${patient.age}">specialization</span></p>
+    <p><strong>gender  :  </strong><span th:text="${patient.gender}">specialization</span></p>
+    <p><strong>contact  :  </strong><span th:text="${patient.Contact}">specialization</span></p>
+
+</div>
+
+
+<h1>Available Doctor</h1>
+<div class="patient-card" th:each="doc:${doctor}">
+    <h3 th:text="${doc.name}">Doctor Name</h3>
+    <p>Speciality  :  <span th:text="${doc.specialization}"Speciality></span></p>
+    <p>Contact  :  <span th:text="${doc.contact}"Contact></span></p>
+
+    <form th:action="@{/appointment/form}" method="GET">
+
+        <input type="hidden" name="doctorId" th:value="${doc.id}">
+        <button class="request-btn" type="submit">Send Request</button>
+    </form>
+    <form th:action="@{/doctor/detail}" method="GET">
+
+        <input type="hidden" name="doctorId" th:value="${doc.id}">
+        <button class="request-btn" type="submit">Detail</button>
+    </form>
+</div>
+
+    <a th:href="@{/patient/approved}">
+        <button class="your-appointment" type="submit">Your Appointment</button>
+    </a>
+
+
+
+
+
+
+</body>
+</html>

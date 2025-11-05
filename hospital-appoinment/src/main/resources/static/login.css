@@ -1,0 +1,113 @@
+/* Basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Center everything */
+body {
+  height: 100vh;
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+}
+
+/* Form container */
+.form-container {
+  background: #fff;
+  padding: 40px 45px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px;
+  transition: transform 0.3s ease;
+}
+
+.form-container:hover {
+  transform: translateY(-4px);
+}
+
+/* Heading */
+form h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #444;
+  font-weight: 600;
+  position: relative;
+}
+
+form h2::after {
+  content: "";
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff758c, #ff7eb3);
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+/* Form group spacing */
+.form-group {
+  margin-bottom: 18px;
+}
+
+/* Labels */
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+/* Inputs and Textareas */
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  background: #fafafa;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #ff758c;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 117, 140, 0.4);
+  outline: none;
+}
+
+/* Submit Button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #ff758c, #ff7eb3);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 30px 25px;
+  }
+  form h2 {
+    font-size: 1.4rem;
+  }
+}
